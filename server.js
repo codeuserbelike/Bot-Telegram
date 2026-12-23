@@ -34,7 +34,7 @@ app.get('/oauth2callback', async (req, res) => {
     try {
         const { tokens } = await oauth2Client.getToken(code);
         
-        console.log(`🔑 Token recibido para usuario ${state}. ¿Refresh Token incluido?:`, tokens.refresh_token ? "SÍ" : "NO");
+        console.log('🔑 Token recibido para usuario %s. ¿Refresh Token incluido?: %s', String(state), tokens.refresh_token ? "SÍ" : "NO");
 
         if (tokens.refresh_token) {
             // GUARDAR EN DISCO

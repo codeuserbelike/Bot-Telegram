@@ -13,6 +13,7 @@ function limpiarMarkdown(texto) {
     if (!texto) return "N/A";
 
     return String(texto)
+        .replace(/\\/g, '\\\\')
         .replace(/_/g, '\\_') 
         .replace(/\*/g, '\\*') 
         .replace(/\[/g, '\\[') 
